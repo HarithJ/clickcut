@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+python-multipart
+opencv-python-headless
+pillow
+huggingface_hub
+sam2
+torch
+numpy

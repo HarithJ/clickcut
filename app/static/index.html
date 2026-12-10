@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clickcut</title>
+<link rel="stylesheet" href="/static/styles.css?v=4">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo"></span>Clickcut</div>
+  <div class="project-name" id="projectName"></div>
+  <label class="model-pick" id="modelPick" hidden title="The AI model that selects and tracks objects. Bigger models are more precise but slower.">
+    <span>Model</span><select id="modelSelect"></select>
+  </label>
+  <div class="top-actions">
+    <label class="btn ghost" id="openBtn">Open video<input type="file" id="fileInput" accept="video/*" hidden></label>
+    <div class="export-wrap">
+      <button class="btn primary" id="exportBtn" disabled>Export</button>
+      <div class="menu" id="exportMenu" hidden>
+        <button data-fmt="mp4"><b>MP4</b><span>H.264 with audio</span></button>
+        <button data-fmt="mov"><b>Transparent MOV</b><span>ProRes 4444, keeps alpha</span></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="app">
+  <!-- empty state -->
+  <section class="welcome" id="welcome">
+    <div class="drop" id="drop">
+      <h1>Click anything in your video.<br>Change it everywhere.</h1>
+      <p>Open a video and click an object. It follows that object through the whole clip by itself, so you can recolor it, swap the background, or pin text to it.</p>
+      <label class="btn primary big">Open a video<input type="file" id="fileInput2" accept="video/*" hidden></label>
+      <p class="muted small">or drop a file here</p>
+    </div>
+    <div class="recent" id="recent"></div>
+  </section>
+
+  <!-- editor -->
+  <section class="editor" id="editor" hidden>
+    <nav class="tools">
+      <button class="tool active" data-tool="select" title="Select (V)">
+        <svg viewBox="0 0 24 24"><path d="M5 3l13 8-6 1.5L9.5 19z"/></svg><span>Select</span></button>
+      <button class="tool" data-tool="text" title="Text (T)">
+        <svg viewBox="0 0 24 24"><path d="M5 5h14M12 5v14M9 19h6"/></svg><span>Text</span></button>
+    </nav>
+
+    <div class="stage-wrap">
+      <div class="stage" id="stage">
+        <img id="frame" alt="" draggable="false">
+        <svg id="overlay"></svg>
+        <div class="busy" id="busy" hidden><span class="spinner"></span><span id="busyText">Selecting…</span></div>
+      </div>
+      <div class="hint" id="hint"></div>
+    </div>
+
+    <aside class="panel" id="panel"></aside>
+
+    <footer class="timeline">
+      <button class="play" id="playBtn" title="Play (Space)">
+        <svg viewBox="0 0 24 24" id="playIcon"><path d="M7 4l13 8-13 8z"/></svg></button>
+      <div class="time" id="time">00:00:00</div>
+      <div class="scrub-wrap">
+        <input type="range" id="scrub" min="0" max="0" value="0">
+        <div class="tracks" id="tracks"></div>
+      </div>
+      <div class="time muted" id="dur">00:00:00</div>
+    </footer>
+  </section>
+</main>
+
+<div class="toast" id="toast" hidden></div>
+<div class="modal" id="modal" hidden>
+  <div class="modal-card">
+    <h3 id="modalTitle">Exporting</h3>
+    <div class="bar"><div id="modalBar"></div></div>
+    <p class="muted small" id="modalMsg"></p>
+    <div class="modal-actions" id="modalActions"></div>
+  </div>
+</div>
+<script src="/static/app.js?v=12"></script>
+</body>
+</html>
